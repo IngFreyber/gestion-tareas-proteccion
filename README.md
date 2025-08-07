@@ -44,11 +44,3 @@ El sistema utiliza **JWT (JSON Web Tokens)** para autenticación y autorización
 ### **Backend**
 1. Clonar el repositorio.
 2. Importar el proyecto como **Maven Project**.
-3. Configurar el archivo `application.properties`:
-   ```properties
-   spring.datasource.url=jdbc:h2:mem:testdb
-   spring.datasource.driverClassName=org.h2.Driver
-   spring.datasource.username=sa
-   spring.datasource.password=
-   spring.jpa.hibernate.ddl-auto=update
-   spring.h2.console.enabled=true

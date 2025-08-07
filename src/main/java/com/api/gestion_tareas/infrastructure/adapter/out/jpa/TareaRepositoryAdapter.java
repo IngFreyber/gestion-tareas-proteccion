@@ -3,6 +3,8 @@ package com.api.gestion_tareas.infrastructure.adapter.out.jpa;
 import com.api.gestion_tareas.domain.model.Tarea;
 import com.api.gestion_tareas.domain.port.out.TareaRepositoryPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -49,4 +51,11 @@ public class TareaRepositoryAdapter implements TareaRepositoryPort {
     public void eliminar(Long idTarea) {
         tareaJpaRepository.deleteById(idTarea);
     }
+
+    @Override
+    public Page<Tarea> listarTodas(Pageable pageable) {
+        return tareaJpaRepository.findAll(pageable)
+                .map(TareaMapper::toDomain);
+    }
+
 }

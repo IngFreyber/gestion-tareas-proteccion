@@ -31,8 +31,8 @@ public class SecurityConfig {
                                 "/h2-console/**",
                                 "/auth/**"
                         ).permitAll()
-                        .requestMatchers("/api/tareas/**").hasAnyRole("adm", "user")
-                        .requestMatchers("/api/tareas/eliminar/**").hasRole("adm")
+                        .requestMatchers("/api/tareas/**").hasAnyRole("ADM", "USER")
+                        .requestMatchers("/api/tareas/eliminar/**").hasRole("ADM")
                         .requestMatchers("/api/v1/auth/register", "/api/v1/auth/login").permitAll()
                         .anyRequest().authenticated()
                 )

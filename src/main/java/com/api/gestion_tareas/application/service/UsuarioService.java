@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -33,7 +34,7 @@ public class UsuarioService implements UsuarioUseCase {
             Usuario usuario = usuarioOpt.get();
 
             Set<String> rolesConPrefijo = usuario.getRoles().stream()
-                    .map(rol -> rol.startsWith("ROLE") ? rol : "ROLE" + rol.toUpperCase())
+                    .map(rol -> rol.startsWith("ROLE_") ? rol : "ROLE_" + rol.toUpperCase())
                     .collect(Collectors.toSet());
 
             String token = jwtUtil.generarToken(usuario.getEmail(), rolesConPrefijo);
@@ -51,5 +52,10 @@ public class UsuarioService implements UsuarioUseCase {
     public Usuario obtenerUsuarioPorEmail(String email) {
         return usuarioRepositoryPort.buscarPorEmail(email)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+    }
+
+    @Override
+    public List<Usuario> listarUsuarios() {
+        return usuarioRepositoryPort.listarTodos();
     }
 }

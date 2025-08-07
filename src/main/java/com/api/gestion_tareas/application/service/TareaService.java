@@ -5,6 +5,8 @@ import com.api.gestion_tareas.domain.model.Tarea;
 import com.api.gestion_tareas.domain.port.in.TareaUseCase;
 import com.api.gestion_tareas.domain.port.out.TareaRepositoryPort;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
@@ -45,4 +47,10 @@ public class TareaService implements TareaUseCase {
     public void eliminarTarea(Long idTarea) {
         tareaRepositoryPort.eliminar(idTarea);
     }
+
+    @Override
+    public Page<Tarea> listarTareasPaginadas(Pageable pageable) {
+        return tareaRepositoryPort.listarTodas(pageable);
+    }
+
 }

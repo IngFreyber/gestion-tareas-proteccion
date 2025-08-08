@@ -3,7 +3,8 @@
 ****IMPORTANTE***
 Se realizó el último ajuste con la API funcionando correctamente. También se desplegó en Render utilizando Docker para crear la imagen y subirla.
 Estos cambios se hicieron después de la hora de entrega, pero quise completar la prueba para dejarla completamente funcional.
-url del Api.
+url del Api, No sé por que el link solo funciona cuando lo copias y lo pegas en la web, de igual forma dejo un link en el cual se demuestra el correcto funcionamiendo cuando ya fue desplegado en el servidor.
+video prueba: https://jam.dev/c/9489aa46-dcc5-4586-800c-d41bc45c22b2
 URL: https://gestion-tareas-1-0.onrender.com/swagger-ui/index.html#/api/v1
 -----
 
